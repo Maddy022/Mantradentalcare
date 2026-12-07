@@ -31,8 +31,6 @@ export function TestimonialsCarousel() {
     }
   };
 
-  const averageRating = testimonials.reduce((acc, curr) => acc + curr.rating, 0) / testimonials.length;
-
   return (
     <section className="py-20 bg-surface/50 border-y border-border overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -44,14 +42,14 @@ export function TestimonialsCarousel() {
             <h2 className="text-3xl sm:text-4xl font-bold text-text-primary font-heading mb-3">
               What Our Patients Say
             </h2>
-            <div className="flex items-center gap-3 text-text-secondary">
+            <div className="flex flex-wrap items-center gap-2.5 text-text-secondary">
               <div className="flex items-center gap-1">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star key={star} className="w-5 h-5 fill-amber-400 text-amber-400" />
                 ))}
               </div>
-              <span className="font-bold text-text-primary">{averageRating.toFixed(1)} / 5.0</span>
-              <span className="text-sm">({testimonials.length} Verified Reviews)</span>
+              <span className="font-bold text-text-primary">5.0 / 5.0</span>
+              <span className="text-sm">(133 Verified Google Reviews)</span>
             </div>
           </div>
           
@@ -89,8 +87,15 @@ export function TestimonialsCarousel() {
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex gap-1">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Star
+                        key={star}
+                        className={`w-4 h-4 ${
+                          star <= testimonial.rating
+                            ? "fill-amber-400 text-amber-400"
+                            : "fill-gray-200 text-gray-200"
+                        }`}
+                      />
                     ))}
                   </div>
                   {testimonial.source === 'google' && (

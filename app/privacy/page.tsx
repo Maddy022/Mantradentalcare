@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { clinicInfo } from "@/lib/data";
-import { ShieldCheck, ArrowLeft, Lock, FileText, CheckCircle2 } from "lucide-react";
+import { ShieldCheck, ArrowLeft, FileText } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Privacy Policy & Medical Disclaimer",

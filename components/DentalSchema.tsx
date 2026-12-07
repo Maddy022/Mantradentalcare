@@ -10,7 +10,7 @@ export function DentalSchema() {
     telephone: clinicInfo.phone,
     address: {
       "@type": "PostalAddress",
-      streetAddress: clinicInfo.address.split(",")[0], // Approximation based on full address
+      streetAddress: "Shop No. 133-134, Crystal Heaven Complex, Mavdi-Kankot Road, Mavdi",
       addressLocality: clinicInfo.city,
       addressRegion: clinicInfo.state,
       postalCode: clinicInfo.postalCode,

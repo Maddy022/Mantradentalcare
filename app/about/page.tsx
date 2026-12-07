@@ -103,7 +103,7 @@ export default function AboutPage() {
               At {clinicInfo.name}, we believe that visiting the dentist should be reassuring, pain-free, and empowering. Founded with the mission to bring world-class dental care to {clinicInfo.city}, our clinic combines genuine human empathy with cutting-edge dental technology.
             </p>
             <p className="text-text-secondary leading-relaxed text-sm sm:text-base">
-              Whether you need routine preventive maintenance, cosmetic porcelain veneers, orthodontic alignment with clear aligners, or full smile restorations with dental implants, our multidisciplinary specialists are dedicated to creating healthy, confident smiles that last a lifetime.
+              Whether you need routine preventive maintenance, cosmetic porcelain veneers, orthodontic alignment with clear aligners, or full smile restorations with dental implants, our experienced doctors are dedicated to creating healthy, confident smiles that last a lifetime.
             </p>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">

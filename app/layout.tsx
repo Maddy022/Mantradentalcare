@@ -57,7 +57,7 @@ export default function RootLayout({
       <body className="antialiased">
         <DentalSchema />
         <Navbar />
-        <main className="min-h-screen pt-16 sm:pt-20 pb-16 lg:pb-0">{children}</main>
+        <main className="min-h-screen pt-16 sm:pt-20">{children}</main>
         <Footer />
         <MobileFloatingBar />
       </body>

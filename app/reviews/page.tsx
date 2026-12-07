@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { testimonials, clinicInfo } from "@/lib/data";
 import { ReviewCard } from "@/components/ReviewCard";
-import { Star, MessageSquareQuote, Calendar, ExternalLink, Filter } from "lucide-react";
+import { Star, MessageSquareQuote, Calendar, ExternalLink } from "lucide-react";
 
 export default function ReviewsPage() {
   const [filterRating, setFilterRating] = useState<number | null>(null);
@@ -176,7 +176,7 @@ export default function ReviewsPage() {
           <div className="pt-3">
             <Link
               href="/book-appointment"
-              className="inline-flex items-center gap-2 bg-white text-primary font-bold py-3.5 px-8 rounded-full transition-all shadow-lg text-sm sm:text-base"
+              className="inline-flex items-center gap-2 bg-white hover:bg-surface text-primary font-bold py-3.5 px-8 rounded-full transition-all shadow-lg hover:shadow-xl text-sm sm:text-base"
             >
               <Calendar className="w-4 h-4 text-primary" /> Book Your Appointment Today
             </Link>

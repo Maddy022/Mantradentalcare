@@ -40,7 +40,7 @@ export function PatientPathway() {
             How Your Dental Journey Works
           </h2>
           <p className="text-base sm:text-lg text-text-secondary mt-3">
-            We've simplified dental visits into 4 seamless, stress-free steps designed for your peace of mind.
+            We&apos;ve simplified dental visits into 4 seamless, stress-free steps designed for your peace of mind.
           </p>
         </div>
 

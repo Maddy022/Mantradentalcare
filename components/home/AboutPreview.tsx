@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { CheckCircle, Award, Users, HeartHandshake, ShieldCheck } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 
 export function AboutPreview() {
   const highlights = [
     { title: "Pain-Free Procedures", desc: "Advanced gentle anesthesia and modern rotary systems." },
     { title: "Sterilization Excellence", desc: "Hospital-grade multi-tier hygiene and autoclave protocols." },
-    { title: "Experienced Specialists", desc: "Prosthodontists, Orthodontists, and Endodontists under one roof." },
+    { title: "Experienced Doctors", desc: "18+ & 20+ years of clinical and surgical implant expertise." },
     { title: "Transparent Pricing", desc: "Upfront treatment options with zero hidden charges." },
   ];
 

@@ -39,7 +39,7 @@ export const stats = [
   { value: "18+", label: "Years Experience" },
   { value: "10,000+", label: "Happy Patients" },
   { value: "5.0", label: "Google Rating (133 Reviews)" },
-  { value: "24+", label: "Treatments" },
+  { value: "18+", label: "Treatments" },
 ];
 
 export type TreatmentCategory =
@@ -380,10 +380,10 @@ export interface GalleryImage {
 export const galleryImages: GalleryImage[] = [
   { id: "g1", src: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80", alt: "Modern clinic reception & patient lounge", category: "clinic" },
   { id: "g2", src: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80", alt: "State-of-the-art operatory suite", category: "clinic" },
-  { id: "g3", src: "https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=1200&q=80", alt: "Advanced 3D digital imaging diagnostics", category: "clinic" },
+  { id: "g3", src: "https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=1200&q=80", alt: "Advanced digital X-ray diagnostics", category: "clinic" },
   { id: "g4", src: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=1200&q=80", alt: "Precision laser & surgical instruments", category: "clinic" },
-  { id: "g5", src: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80", alt: "Our specialist dental doctors team", category: "team" },
-  { id: "g6", src: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80", alt: "Dr. Sharma conducting a patient smile design", category: "team" },
+  { id: "g5", src: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80", alt: "Our dental care team at Mavdi Branch", category: "team" },
+  { id: "g6", src: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80", alt: "Dr. Chandni Rughani conducting a patient consultation", category: "team" },
   { id: "g7", src: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1200&q=80", alt: "Laser teeth whitening transformation", category: "before-after" },
   { id: "g8", src: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80", alt: "Porcelain veneer smile makeover", category: "before-after" },
   { id: "g9", src: "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1200&q=80", alt: "Complete full-mouth implant rehabilitation", category: "before-after" },
@@ -438,12 +438,12 @@ export const faqs: FAQ[] = [
 ];
 
 export const officeHours = [
-  { day: "Monday", hours: "9:00 AM – 7:00 PM" },
-  { day: "Tuesday", hours: "9:00 AM – 7:00 PM" },
-  { day: "Wednesday", hours: "9:00 AM – 7:00 PM" },
-  { day: "Thursday", hours: "9:00 AM – 7:00 PM" },
-  { day: "Friday", hours: "9:00 AM – 7:00 PM" },
-  { day: "Saturday", hours: "9:00 AM – 5:00 PM" },
+  { day: "Monday", hours: "9:00 AM – 8:30 PM" },
+  { day: "Tuesday", hours: "9:00 AM – 8:30 PM" },
+  { day: "Wednesday", hours: "9:00 AM – 8:30 PM" },
+  { day: "Thursday", hours: "9:00 AM – 8:30 PM" },
+  { day: "Friday", hours: "9:00 AM – 8:30 PM" },
+  { day: "Saturday", hours: "9:00 AM – 8:30 PM" },
   { day: "Sunday", hours: "Closed" },
 ];
 

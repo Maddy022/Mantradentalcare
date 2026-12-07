@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { FAQ } from "@/lib/data";
 
 interface FAQAccordionProps {
@@ -29,6 +29,7 @@ export function FAQAccordion({ faqs }: FAQAccordionProps) {
             }`}
           >
             <button
+              type="button"
               onClick={() => toggle(index)}
               className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer"
               aria-expanded={isOpen}
@@ -55,11 +56,17 @@ export function FAQAccordion({ faqs }: FAQAccordionProps) {
               </div>
             </button>
 
-            {isOpen && (
-              <div className="px-5 sm:px-6 pb-6 pt-1 text-sm text-text-secondary leading-relaxed border-t border-border/50 animate-in fade-in duration-200">
-                <p className="pl-10">{faq.answer}</p>
+            <div
+              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="px-5 sm:px-6 pb-6 pt-3 text-sm text-text-secondary leading-relaxed border-t border-border/50">
+                  <p className="pl-10">{faq.answer}</p>
+                </div>
               </div>
-            )}
+            </div>
           </div>
         );
       })}

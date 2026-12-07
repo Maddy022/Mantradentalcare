@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { galleryImages, galleryCategories } from "@/lib/data";
 import { GalleryGrid } from "@/components/GalleryGrid";
-import { Camera, Sparkles, ImagePlus, Calendar } from "lucide-react";
+import { Camera, Calendar } from "lucide-react";
 
 export default function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -15,8 +15,13 @@ export default function GalleryPage() {
       ? galleryImages
       : galleryImages.filter((img) => img.category === activeCategory);
 
+  const getCount = (key: string) =>
+    key === "all"
+      ? galleryImages.length
+      : galleryImages.filter((img) => img.category === key).length;
+
   return (
-    <main className="min-h-screen bg-background pb-20">
+    <div className="min-h-screen bg-background">
       {/* Hero Section with Dental Operatory Background Photo & Jade Gradient */}
       <section className="relative min-h-[380px] sm:min-h-[440px] flex items-center py-16 sm:py-20 px-4 text-center overflow-hidden">
         <div className="absolute inset-0 z-0">
@@ -48,57 +53,41 @@ export default function GalleryPage() {
       {/* Gallery Section */}
       <section className="py-12 sm:py-16 px-4">
         <div className="max-w-7xl mx-auto">
-          
-          {/* Notice Banner */}
-          <div className="mb-10 max-w-3xl mx-auto bg-surface border border-primary/20 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 text-center sm:text-left shadow-2xs">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white text-primary flex items-center justify-center shrink-0 border border-border shadow-2xs">
-                <ImagePlus className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="font-bold text-text-primary text-sm">Custom Photo Upload Ready</h4>
-                <p className="text-xs text-text-secondary mt-0.5">
-                  Send your clinic photos, doctor portraits, or patient cases anytime to update these slots.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Filters */}
+          {/* Category Filters */}
           <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12">
-            <button
-              onClick={() => setActiveCategory("all")}
-              className={`px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
-                activeCategory === "all"
-                  ? "bg-primary text-white shadow-md"
-                  : "bg-white text-text-primary border border-border hover:border-primary hover:text-primary shadow-2xs"
-              }`}
-            >
-              All Photos
-            </button>
-            {galleryCategories.map((category) => (
-              <button
-                key={category.key}
-                onClick={() => setActiveCategory(category.key)}
-                className={`px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 capitalize cursor-pointer ${
-                  activeCategory === category.key
-                    ? "bg-primary text-white shadow-md"
-                    : "bg-white text-text-primary border border-border hover:border-primary hover:text-primary shadow-2xs"
-                }`}
-              >
-                {category.label}
-              </button>
-            ))}
+            {galleryCategories.map((category) => {
+              const isActive = activeCategory === category.key;
+              return (
+                <button
+                  key={category.key}
+                  onClick={() => setActiveCategory(category.key)}
+                  className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer inline-flex items-center gap-2 ${
+                    isActive
+                      ? "bg-primary text-white shadow-md"
+                      : "bg-white text-text-primary border border-border hover:border-primary hover:text-primary shadow-2xs"
+                  }`}
+                >
+                  <span>{category.label}</span>
+                  <span
+                    className={`text-[11px] px-2 py-0.5 rounded-full ${
+                      isActive ? "bg-white/25 text-white" : "bg-surface text-primary"
+                    }`}
+                  >
+                    {getCount(category.key)}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Grid of Photo Placeholders / Images */}
+          {/* Grid of Images */}
           {filteredImages.length > 0 ? (
             <GalleryGrid images={filteredImages} />
           ) : (
             <div className="text-center py-20 bg-white rounded-3xl border border-border">
               <Camera className="w-12 h-12 text-primary/40 mx-auto mb-3" />
               <p className="text-text-primary font-bold text-lg">No photos in this category yet</p>
-              <p className="text-text-secondary text-sm mt-1">Upload your images to showcase them here.</p>
+              <p className="text-text-secondary text-sm mt-1">Check back soon for new clinic updates.</p>
             </div>
           )}
         </div>
@@ -114,8 +103,8 @@ export default function GalleryPage() {
             Experience our comfortable lounge, state-of-the-art operatory, and gentle care firsthand.
           </p>
           <div className="pt-2">
-            <Link 
-              href="/book-appointment" 
+            <Link
+              href="/book-appointment"
               className="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold py-3.5 px-8 rounded-full transition-all shadow-md text-sm sm:text-base"
             >
               <Calendar className="w-4 h-4" /> Book a Consultation
@@ -123,6 +112,6 @@ export default function GalleryPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { stats, clinicInfo } from "@/lib/data";
-import { Star, ShieldCheck, Sparkles, Calendar, ArrowRight, CheckCircle2, Award } from "lucide-react";
+import { Star, Sparkles, Calendar, ArrowRight, CheckCircle2, Award, MapPin, Clock } from "lucide-react";
 
 export function HeroSection() {
   const heroFeatures = [
@@ -109,12 +109,18 @@ export function HeroSection() {
               </div>
               
               <p className="text-xs text-white/85 leading-relaxed">
-                Walk-ins and scheduled appointments welcome. Flexible weekend hours and zero-wait check-ins.
+                Scheduled appointments and walk-ins welcome Monday through Saturday with punctual, zero-wait check-ins.
               </p>
 
-              <div className="pt-2 border-t border-white/20 flex items-center justify-between text-xs font-medium text-white/90">
-                <span>📍 {clinicInfo.city}</span>
-                <span>⏱️ {clinicInfo.openingHours}</span>
+              <div className="pt-3 border-t border-white/20 flex items-center justify-between gap-2 text-xs font-medium text-white/90">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                  {clinicInfo.branch}, {clinicInfo.city}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                  9:00 AM – 8:30 PM
+                </span>
               </div>
             </div>
 

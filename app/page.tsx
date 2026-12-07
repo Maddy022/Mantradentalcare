@@ -9,7 +9,7 @@ import { CTABanner } from "@/components/home/CTABanner";
 
 export default function Home() {
   return (
-    <main>
+    <div>
       <HeroSection />
       <TrustBar />
       <ServicesOverview />
@@ -18,6 +18,6 @@ export default function Home() {
       <PatientPathway />
       <TestimonialsCarousel />
       <CTABanner />
-    </main>
+    </div>
   );
 }

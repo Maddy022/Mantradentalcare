@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { treatments, treatmentCategories } from "@/lib/data";
 import { TreatmentCard } from "@/components/TreatmentCard";
-import { Sparkles, ShieldCheck, Zap, HeartPulse, ArrowRight, Calendar } from "lucide-react";
+import { Sparkles, ShieldCheck, Zap, HeartPulse, Calendar } from "lucide-react";
 
 export default function TreatmentsPage() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -24,9 +24,9 @@ export default function TreatmentsPage() {
     : treatments.filter(t => t.category === activeCategory);
 
   const guarantees = [
-    { icon: Zap, title: "100% Pain-Free", desc: "Advanced gentle rotary and laser tools" },
+    { icon: Zap, title: "Gentle, Pain-Free Care", desc: "Advanced gentle rotary and laser tools" },
     { icon: ShieldCheck, title: "Hospital-Grade Hygiene", desc: "Multi-tier autoclave sterilization" },
-    { icon: HeartPulse, title: "Specialist Led", desc: "Consultations with certified MDS dentists" },
+    { icon: HeartPulse, title: "18+ & 20+ Yrs Experience", desc: "Led by Dr. Chandni & Dr. Nilesh Rughani" },
   ];
 
   return (

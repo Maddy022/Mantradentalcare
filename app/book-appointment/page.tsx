@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { clinicInfo, officeHours } from "@/lib/data";
 import { CalendlyEmbed } from "@/components/CalendlyEmbed";
-import { Phone, Mail, Clock, MapPin, CalendarCheck, ShieldCheck } from "lucide-react";
+import { Phone, Mail, Clock, MapPin, CalendarCheck } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Book Appointment",

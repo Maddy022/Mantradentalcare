@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ContactForm } from "@/components/ContactForm";
 import { MapEmbed } from "@/components/MapEmbed";
 import { clinicInfo, officeHours } from "@/lib/data";
-import { MapPin, Phone, Mail, Clock, MessageSquare, Sparkles } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, MessageSquare } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-background pb-16">
+    <div className="min-h-screen bg-background pb-16">
       {/* Hero Section with Clinic Reception Photo Background & Jade Overlay */}
       <section className="relative min-h-[380px] sm:min-h-[440px] flex items-center py-16 sm:py-20 px-4 text-center overflow-hidden">
         <div className="absolute inset-0 z-0">
@@ -68,13 +68,13 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="bg-white p-5 rounded-2xl border border-border shadow-2xs flex items-start gap-3.5">
+                <div className="bg-white p-5 rounded-2xl border border-border shadow-2xs flex items-start gap-3.5 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-surface text-primary flex items-center justify-center shrink-0 border border-border">
                     <Mail size={20} />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h4 className="font-bold text-text-primary text-xs uppercase tracking-wider">Email</h4>
-                    <a href={`mailto:${clinicInfo.email}`} className="text-sm font-semibold text-primary hover:underline mt-0.5 block truncate max-w-[140px]">
+                    <a href={`mailto:${clinicInfo.email}`} className="text-sm font-semibold text-primary hover:underline mt-0.5 block break-all">
                       {clinicInfo.email}
                     </a>
                   </div>
@@ -115,6 +115,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
